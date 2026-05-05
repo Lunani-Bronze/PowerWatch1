@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "378955635314",
+    "project_id": "powerwatch-2db18",
+    "storage_bucket": "powerwatch-2db18.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:378955635314:android:f29a5834b1ca86494a80eb",
+        "android_client_info": {
+          "package_name": "com.bronze.powerwatch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAheNRFIrqy_neKxKsZSNPyQUbG6In61ec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
