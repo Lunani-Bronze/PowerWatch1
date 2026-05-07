@@ -49,7 +49,7 @@ fun SplashScreen(navController: NavController) {
         modifier = Modifier.fillMaxSize().background(AppTheme.BgGradient),
         contentAlignment = Alignment.Center
     ) {
-        // Background orb
+        // Background
         Box(modifier = Modifier.size(300.dp)
             .background(
                 Brush.radialGradient(listOf(AppTheme.CyanAccent.copy(0.12f), AppTheme.NavyDark.copy(0f)))

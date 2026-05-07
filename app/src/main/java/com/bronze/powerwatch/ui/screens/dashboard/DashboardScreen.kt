@@ -44,7 +44,7 @@ fun DashboardScreen(navController: NavController) {
     val shimmerAlpha = rememberShimmerAlpha()
     val orb = rememberOrbState()
 
-    // 🔥 SINGLE REALTIME LISTENER (no duplication)
+
     DisposableEffect(Unit) {
 
         val uid = auth.currentUser?.uid

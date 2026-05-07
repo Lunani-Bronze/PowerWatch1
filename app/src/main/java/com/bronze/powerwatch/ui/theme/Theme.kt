@@ -19,7 +19,7 @@ object AppTheme {
     val SubText      = Color(0xFFB0C4DE)
     val White        = Color.White
 
-    // ── Gradients ─────────────────────────────────────────────────────────────
+    // Gradients
     val BgGradient        = Brush.verticalGradient(listOf(NavyDark, NavyMid, RoyalBlue))
     val TopBarGradient    = Brush.horizontalGradient(listOf(NavyDark, BrandBlue))
     val BottomBarGradient = Brush.horizontalGradient(listOf(NavyDark, NavyMid))

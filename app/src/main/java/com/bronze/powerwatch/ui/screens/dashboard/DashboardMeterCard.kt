@@ -30,7 +30,7 @@ fun DashboardMeterCard(
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    // ── Confirm-delete dialog ─────────────────────────────────────────────────
+
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
@@ -52,7 +52,7 @@ fun DashboardMeterCard(
 
     GlassCard {
 
-        // ── Header row: name + type badge ─────────────────────────────────────
+
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -76,7 +76,7 @@ fun DashboardMeterCard(
                 )
             }
 
-            // Prepaid / Postpaid badge
+            // Prepaid / Postpaid
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
@@ -107,7 +107,7 @@ fun DashboardMeterCard(
 
         Spacer(Modifier.height(12.dp))
 
-        // ── Meter number ──────────────────────────────────────────────────────
+        // Meter number
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -126,7 +126,7 @@ fun DashboardMeterCard(
             )
         }
 
-        // ── Location (if present) ─────────────────────────────────────────────
+
         if (meter.location.isNotBlank()) {
             Spacer(Modifier.height(4.dp))
             Row(
@@ -149,7 +149,7 @@ fun DashboardMeterCard(
 
         Spacer(Modifier.height(14.dp))
 
-        // ── Token balance ─────────────────────────────────────────────────────
+        // Token balance
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -183,7 +183,7 @@ fun DashboardMeterCard(
 
         Spacer(Modifier.height(16.dp))
 
-        // ── Action buttons ────────────────────────────────────────────────────
+        // Action
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)

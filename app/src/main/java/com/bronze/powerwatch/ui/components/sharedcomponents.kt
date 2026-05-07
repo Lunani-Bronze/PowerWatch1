@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bronze.powerwatch.ui.theme.AppTheme
 
-// ── Styled text field ─────────────────────────────────────────────────────────
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PwTextField(
@@ -71,7 +71,7 @@ fun PwTextField(
     )
 }
 
-// ── Primary button ────────────────────────────────────────────────────────────
+
 @Composable
 fun PwButton(
     text: String,
@@ -115,7 +115,7 @@ fun PwButton(
     }
 }
 
-// ── Error banner ──────────────────────────────────────────────────────────────
+
 @Composable
 fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
     Row(
@@ -133,7 +133,7 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
     }
 }
 
-// ── Glass card ────────────────────────────────────────────────────────────────
+
 @Composable
 fun GlassCard(
     modifier: Modifier = Modifier,
@@ -157,7 +157,7 @@ fun GlassCard(
     }
 }
 
-// ── Bottom nav item ───────────────────────────────────────────────────────────
+
 @Composable
 fun RowScope.PwNavItem(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
@@ -193,7 +193,7 @@ fun RowScope.PwNavItem(
     )
 }
 
-// ── Top app bar ───────────────────────────────────────────────────────────────
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PwTopBar(
@@ -230,7 +230,7 @@ fun PwTopBar(
     }
 }
 
-// ── Animated ambient orbs (background decoration) ─────────────────────────────
+
 @Composable
 fun AmbientOrbs(orbY: Float, orbOpacity: Float) {
     Box(modifier = Modifier.size(200.dp).offset(x = (-50).dp, y = (orbY - 10).dp)
@@ -241,7 +241,7 @@ fun AmbientOrbs(orbY: Float, orbOpacity: Float) {
             listOf(AppTheme.GoldAccent.copy(orbOpacity * 0.6f), Color.Transparent)), CircleShape))
 }
 
-// ── Shimmer animation helper ──────────────────────────────────────────────────
+
 @Composable
 fun rememberShimmerAlpha(): Float {
     val shimmer = rememberInfiniteTransition(label = "shimmer")
@@ -253,7 +253,7 @@ fun rememberShimmerAlpha(): Float {
     return alpha
 }
 
-// ── Orb animation helper ──────────────────────────────────────────────────────
+
 data class OrbState(val orbY: Float, val orbOpacity: Float)
 
 @Composable
@@ -266,7 +266,7 @@ fun rememberOrbState(): OrbState {
     return OrbState(orbY, orbOpacity)
 }
 
-// ── Section header with left accent bar ───────────────────────────────────────
+
 @Composable
 fun SectionHeader(title: String, modifier: Modifier = Modifier) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically,

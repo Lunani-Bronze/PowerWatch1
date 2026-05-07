@@ -39,7 +39,7 @@ import com.google.firebase.database.FirebaseDatabase
 @Composable
 fun AddMeterScreen(navController: NavController) {
 
-    // 🔥 Firebase
+    //  Firebase
     val auth = FirebaseAuth.getInstance()
     val database = FirebaseDatabase.getInstance().reference
 
@@ -142,7 +142,7 @@ fun AddMeterScreen(navController: NavController) {
 
                 errorMessage?.let { ErrorBanner(it) }
 
-                // 🔥 SAVE BUTTON
+                // SAVE BUTTON
                 PwButton(
                     text = if (isSuccess) "✓  METER ADDED  —  ADD ANOTHER" else "ADD METER ACCOUNT",
                     onClick = {

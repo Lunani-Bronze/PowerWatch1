@@ -20,15 +20,13 @@ import androidx.navigation.NavController
 import com.bronze.powerwatch.ui.components.*
 import com.bronze.powerwatch.ui.theme.AppTheme
 
-// 🔥 Firebase
+//firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
 private const val KES_PER_KWH = 17.30
 
-// ─────────────────────────────────────────────────────────────────────────────
-// DATA MODEL
-// ─────────────────────────────────────────────────────────────────────────────
+
 data class TokenUi(
     val id: String = "",
     val meterNumber: String = "",
@@ -50,10 +48,10 @@ fun TokenHistoryScreen(
     val auth     = FirebaseAuth.getInstance()
     val database = FirebaseDatabase.getInstance().reference
 
-    // ── STATE ─────────────────────────────────────────────────────────────────
+
     val tokens = remember { mutableStateListOf<TokenUi>() }
     var isLoading     by remember { mutableStateOf(true) }
-    var refreshTick   by remember { mutableIntStateOf(0) }   // increment to force re-fetch
+    var refreshTick   by remember { mutableIntStateOf(0) }
 
     var selectedFilter by remember { mutableStateOf("All") }
     val filters = listOf("All", "Success", "Pending", "Failed")
@@ -61,10 +59,7 @@ fun TokenHistoryScreen(
     val shimmerAlpha = rememberShimmerAlpha()
     val orb          = rememberOrbState()
 
-    // ── FIREBASE LISTENER ─────────────────────────────────────────────────────
-    // Key on `refreshTick` so the listener is re-registered whenever the user
-    // taps Refresh. The previous listener is removed in the DisposableEffect
-    // cleanup to avoid duplicate listeners / memory leaks.
+
     DisposableEffect(refreshTick) {
         val uid = auth.currentUser?.uid
         if (uid == null) {
@@ -74,13 +69,7 @@ fun TokenHistoryScreen(
 
         isLoading = true
 
-        // ✅ Correct path: tokens are stored per-meter under
-        //    Users/{uid}/meters/{meterId}/tokens
-        //    We find the meter whose meterNumber matches, then read its tokens.
-        // If you store tokens at a flat path Users/{uid}/tokens, swap the
-        // reference below to:
-        //    database.child("Users").child(uid).child("tokens")
-        // and remove the meterNumber filter — the field is already on each token.
+
 
         val metersRef = database.child("Users").child(uid).child("meters")
 
@@ -120,11 +109,11 @@ fun TokenHistoryScreen(
         metersRef.addValueEventListener(metersListener)
 
         onDispose {
-            metersRef.removeEventListener(metersListener)   // ✅ prevent duplicate listeners
+            metersRef.removeEventListener(metersListener)
         }
     }
 
-    // ── DERIVED STATE ─────────────────────────────────────────────────────────
+
     val filteredTokens = remember(tokens.toList(), selectedFilter) {
         when (selectedFilter) {
             "Success" -> tokens.filter { it.status.lowercase() == "success" }
@@ -141,7 +130,7 @@ fun TokenHistoryScreen(
         tokens.filter { it.status.lowercase() == "success" }.sumOf { it.amountPaid }
     }
 
-    // ── UI ────────────────────────────────────────────────────────────────────
+
     Scaffold(
         topBar = {
             PwTopBar(
@@ -154,7 +143,7 @@ fun TokenHistoryScreen(
                     }
                 },
                 actions = {
-                    // ✅ Refresh actually re-triggers the DisposableEffect
+
                     IconButton(onClick = { refreshTick++ }) {
                         Icon(Icons.Default.Refresh, null, tint = AppTheme.CyanAccent)
                     }
@@ -201,7 +190,7 @@ fun TokenHistoryScreen(
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
 
-                        // ── SUMMARY ───────────────────────────────────────────
+
                         item {
                             Box(
                                 modifier = Modifier
@@ -234,7 +223,7 @@ fun TokenHistoryScreen(
                             }
                         }
 
-                        // ── FILTERS ───────────────────────────────────────────
+
                         item {
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 filters.forEach { filter ->
@@ -259,7 +248,7 @@ fun TokenHistoryScreen(
                             }
                         }
 
-                        // ── EMPTY FILTER RESULT ───────────────────────────────
+
                         if (filteredTokens.isEmpty()) {
                             item {
                                 Box(
@@ -272,7 +261,7 @@ fun TokenHistoryScreen(
                             }
                         }
 
-                        // ── TOKEN ROWS ────────────────────────────────────────
+
                         itemsIndexed(filteredTokens) { index, token ->
                             HistoryRow(token, index)
                         }
@@ -285,9 +274,7 @@ fun TokenHistoryScreen(
     }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// ROW COMPONENT
-// ─────────────────────────────────────────────────────────────────────────────
+
 @Composable
 private fun HistoryRow(token: TokenUi, index: Int) {
 

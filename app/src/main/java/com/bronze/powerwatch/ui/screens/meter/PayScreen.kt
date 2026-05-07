@@ -29,7 +29,7 @@ import com.google.firebase.database.*
 
 private const val KES_PER_KWH = 17.30
 
-// 🔥 Token Model (NO HARDCODE)
+
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -39,7 +39,7 @@ fun PayTokenScreen(navController: NavController) {
     val auth = FirebaseAuth.getInstance()
     val db = FirebaseDatabase.getInstance().reference
 
-    // ── STATE ─────────────────────────────────────────────
+
     val meters = remember { mutableStateListOf<MeterUi>() }
     val history = remember { mutableStateListOf<TokenUi>() }
 
@@ -58,7 +58,7 @@ fun PayTokenScreen(navController: NavController) {
 
     val calculatedKwh = (amountInput.toDoubleOrNull() ?: 0.0) / KES_PER_KWH
 
-    // ── LOAD METERS REALTIME ──────────────────────────────
+
     LaunchedEffect(Unit) {
         val uid = auth.currentUser?.uid ?: return@LaunchedEffect
 
@@ -85,7 +85,7 @@ fun PayTokenScreen(navController: NavController) {
             })
     }
 
-    // ── LOAD HISTORY REALTIME ─────────────────────────────
+
     LaunchedEffect(Unit) {
         val uid = auth.currentUser?.uid ?: return@LaunchedEffect
 
@@ -113,7 +113,7 @@ fun PayTokenScreen(navController: NavController) {
             })
     }
 
-    // ── UI ───────────────────────────────────────────────
+
     Scaffold(
         topBar = {
             PwTopBar(
@@ -144,7 +144,7 @@ fun PayTokenScreen(navController: NavController) {
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
 
-                // ── SELECT METER ─────────────────────────
+                //SELECT METER
                 item {
                     GlassCard {
                         Text("Select Meter", color = AppTheme.White)
@@ -163,7 +163,7 @@ fun PayTokenScreen(navController: NavController) {
                     }
                 }
 
-                // ── INPUT ────────────────────────────────
+                // INPUT
                 item {
                     PwTextField(
                         value = amountInput,
@@ -174,7 +174,7 @@ fun PayTokenScreen(navController: NavController) {
                     )
                 }
 
-                // ── PAY BUTTON ───────────────────────────
+                //  PAY BUTTON
                 item {
                     PwButton(
                         text = "PAY",
@@ -212,13 +212,13 @@ fun PayTokenScreen(navController: NavController) {
                                 "time" to now.toString()
                             )
 
-                            // 🔥 SAVE HISTORY
+                            //  SAVE HISTORY
                             db.child("Users").child(uid)
                                 .child("tokenHistory")
                                 .push()
                                 .setValue(tokenData)
 
-                            // 🔥 UPDATE BALANCE
+                            //  UPDATE BALANCE
                             db.child("Users").child(uid)
                                 .child("meters")
                                 .child(meter.meterId)
@@ -232,14 +232,14 @@ fun PayTokenScreen(navController: NavController) {
                     )
                 }
 
-                // ── SUCCESS ──────────────────────────────
+                //  SUCCESS
                 if (isSuccess) {
                     item {
                         Text("SUCCESS: $lastTokenCode", color = AppTheme.SuccessGreen)
                     }
                 }
 
-                // ── HISTORY ──────────────────────────────
+                //  HISTORY
                 items(history.reversed()) { token ->
                     Column {
                         Text("KES ${token.amountPaid}", color = AppTheme.White)

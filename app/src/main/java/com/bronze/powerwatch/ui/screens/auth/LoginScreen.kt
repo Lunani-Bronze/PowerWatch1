@@ -34,25 +34,25 @@ import com.bronze.powerwatch.navigation.ROUTE_REGISTER
 import com.bronze.powerwatch.ui.components.*
 import com.bronze.powerwatch.ui.theme.AppTheme
 
-// 🔥 Firebase
+//  Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 
 @Composable
 fun LoginScreen(navController: NavController) {
 
-    // 🔥 Firebase instances
+
     val auth = FirebaseAuth.getInstance()
     val database = FirebaseDatabase.getInstance().reference
 
-    // ── Form state ─────────────────────────────────────────
+
     var email        by remember { mutableStateOf("") }
     var password     by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
     var isLoading    by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
-    // ── Animations ─────────────────────────────────────────
+
     val headerAlpha  = remember { Animatable(0f) }
     val cardAlpha    = remember { Animatable(0f) }
     val cardOffsetY  = remember { Animatable(32f) }
@@ -86,7 +86,7 @@ fun LoginScreen(navController: NavController) {
 
             Spacer(Modifier.height(72.dp))
 
-            // ── HEADER ───────────────────────────────────────
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.alpha(headerAlpha.value)
@@ -111,7 +111,7 @@ fun LoginScreen(navController: NavController) {
 
             Spacer(Modifier.height(36.dp))
 
-            // ── LOGIN CARD ───────────────────────────────────
+
             Box(
                 modifier = Modifier
                     .alpha(cardAlpha.value)
@@ -167,7 +167,7 @@ fun LoginScreen(navController: NavController) {
 
                     Spacer(Modifier.height(8.dp))
 
-                    // 🔥 LOGIN BUTTON (FULLY CONNECTED)
+                    //  LOGIN BUTTON
                     PwButton(
                         text = "SIGN IN",
                         onClick = {
@@ -223,7 +223,7 @@ fun LoginScreen(navController: NavController) {
 
                     Spacer(Modifier.height(16.dp))
 
-                    // REGISTER NAV
+                    // REGISTER
                     TextButton(
                         onClick = { navController.navigate(ROUTE_REGISTER) },
                         modifier = Modifier.fillMaxWidth()

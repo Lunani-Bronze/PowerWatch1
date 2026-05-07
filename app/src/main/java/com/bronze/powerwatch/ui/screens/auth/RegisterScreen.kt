@@ -40,7 +40,7 @@ fun RegisterScreen(navController: NavController) {
     val auth = FirebaseAuth.getInstance()
     val database = FirebaseDatabase.getInstance().reference
 
-    // ── Form state ─────────────────────────────────────────
+    //Form
     var fullName by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -144,7 +144,7 @@ fun RegisterScreen(navController: NavController) {
 
                     Spacer(Modifier.height(20.dp))
 
-                    // 🔥 FIREBASE BUTTON
+                    //  Register Button
                     PwButton(
                         text = "CREATE ACCOUNT",
                         onClick = {

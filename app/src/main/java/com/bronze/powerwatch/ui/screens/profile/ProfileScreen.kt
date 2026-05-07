@@ -44,7 +44,7 @@ fun ProfileScreen() {
     var isEditing by remember { mutableStateOf(false) }
     var isSaving by remember { mutableStateOf(false) }
 
-    // ── Shared UI state helpers (same pattern as AddMeterScreen) ──────────────
+
     val shimmerAlpha = rememberShimmerAlpha()
     val orb = rememberOrbState()
 
@@ -72,7 +72,7 @@ fun ProfileScreen() {
                 subtitle = "Your Account Details",
                 shimmerAlpha = shimmerAlpha,
                 navigationIcon = {
-                    // Back arrow kept for consistency; wire to navController if available
+
                     IconButton(onClick = { /* navController.popBackStack() */ }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
@@ -92,7 +92,7 @@ fun ProfileScreen() {
                 .fillMaxSize()
                 .background(AppTheme.BgGradient)
         ) {
-            // Ambient animated orbs — identical to AddMeterScreen
+
             AmbientOrbs(orb.orbY, orb.orbOpacity)
 
             Column(
@@ -103,7 +103,7 @@ fun ProfileScreen() {
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
 
-                // ── Page heading ──────────────────────────────────────────────
+                //  Page heading
                 Column {
                     Text(
                         text = "Account Profile",
@@ -130,7 +130,7 @@ fun ProfileScreen() {
                     )
                 }
 
-                // ── Personal details card ─────────────────────────────────────
+                //  Personal details
                 GlassCard {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -188,7 +188,7 @@ fun ProfileScreen() {
                     )
                 }
 
-                // ── Email card (always read-only, matches AddMeter location card) ──
+                // Email
                 GlassCard {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -226,7 +226,7 @@ fun ProfileScreen() {
                     )
                 }
 
-                // ── Action button ─────────────────────────────────────────────
+                //  Action button
                 if (!isEditing) {
                     PwButton(
                         text = "EDIT PROFILE",
